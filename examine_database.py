@@ -7,7 +7,7 @@ import pandas as pd
 import sys
 
 def examine_database():
-    file_path = '/Users/cocozhang/Desktop/Gap-H-M-benchmark-mapping/Benchmark Database.xlsx'
+    file_path = '/home/user/levi_corporate_response_analysis/Benchmark Database.xlsx'
 
     # Load Excel file
     excel_file = pd.ExcelFile(file_path)
@@ -37,12 +37,12 @@ def examine_database():
         print(f"\nData types:")
         print(df.dtypes)
 
-        # Check for H&M column
-        if 'H&M' in df.columns:
-            print(f"\n⚠️ H&M column found!")
-            print(f"Current values in H&M column:")
-            print(df['H&M'].value_counts(dropna=False))
-            print(f"\nTotal rows with empty H&M values: {df['H&M'].isna().sum()}")
+        # Check for Levi Strauss & Co column
+        if 'Levi Strauss & Co' in df.columns:
+            print(f"\n⚠️ Levi Strauss & Co column found!")
+            print(f"Current values in Levi Strauss & Co column:")
+            print(df['Levi Strauss & Co'].value_counts(dropna=False))
+            print(f"\nTotal rows with empty Levi Strauss & Co values: {df['Levi Strauss & Co'].isna().sum()}")
 
 if __name__ == "__main__":
     examine_database()

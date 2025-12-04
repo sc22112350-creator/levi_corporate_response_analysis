@@ -2,7 +2,7 @@
 """
 Fix Excel Header Error and Perform Complete Data Quality Check
 ================================================================
-This script corrects the error where the H&M column header was overwritten,
+This script corrects the error where the Levi Strauss & Co column header was overwritten,
 and performs comprehensive data quality checks on all outputs.
 
 Author: ESG Analysis Team
@@ -14,7 +14,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 import pandas as pd
 from pathlib import Path
 
-BASE_DIR = Path('/Users/cocozhang/Desktop/Gap-H-M-benchmark-mapping')
+BASE_DIR = Path('/home/user/levi_corporate_response_analysis')
 OUTPUT_DIR = BASE_DIR / 'outputs'
 
 print("=" * 120)
@@ -32,10 +32,10 @@ print("-" * 120)
 original_wb = openpyxl.load_workbook(BASE_DIR / 'Benchmark Database.xlsx')
 original_ws = original_wb['example']
 original_header = original_ws.cell(row=1, column=4).value
-print(f"Original H&M header: '{original_header}'")
+print(f"Original Levi Strauss & Co header: '{original_header}'")
 
 # Load policy mapping data
-policy_mapping = pd.read_csv(OUTPUT_DIR / 'hm_policy_mapping_detailed.csv')
+policy_mapping = pd.read_csv(OUTPUT_DIR / 'levi_policy_mapping_detailed.csv')
 print(f"Policy mapping loaded: {len(policy_mapping)} policies")
 
 # Create corrected Excel file
@@ -48,13 +48,13 @@ for col in range(1, 6):
     header = ws.cell(row=1, column=col).value
     print(f"  Column {col}: {header}")
 
-# H&M is column 4
-hm_col = 4
+# Levi Strauss & Co is column 4
+levi_col = 4
 
 # KEEP THE HEADER - don't overwrite it
-print(f"\nHeader in row 1, column {hm_col}: {ws.cell(row=1, column=hm_col).value}")
+print(f"\nHeader in row 1, column {levi_col}: {ws.cell(row=1, column=levi_col).value}")
 
-# Populate H&M column with scores starting from ROW 2 (not row 1!)
+# Populate Levi Strauss & Co column with scores starting from ROW 2 (not row 1!)
 print(f"\nPopulating scores starting from row 2...")
 
 for idx, policy_data in enumerate(policy_mapping.to_dict('records')):
@@ -63,10 +63,10 @@ for idx, policy_data in enumerate(policy_mapping.to_dict('records')):
 
     # Only populate if within valid range
     if excel_row <= len(policy_mapping) + 1:
-        ws.cell(row=excel_row, column=hm_col, value=policy_data['score'])
+        ws.cell(row=excel_row, column=levi_col, value=policy_data['score'])
 
         # Add formatting
-        cell = ws.cell(row=excel_row, column=hm_col)
+        cell = ws.cell(row=excel_row, column=levi_col)
 
         # Color code by score
         if policy_data['score'] == 3:
@@ -79,7 +79,7 @@ for idx, policy_data in enumerate(policy_mapping.to_dict('records')):
 print(f"✓ Populated {len(policy_mapping)} policy scores")
 
 # Save corrected file
-output_path = BASE_DIR / 'Benchmark Database_HM_COMPLETED.xlsx'
+output_path = BASE_DIR / 'Benchmark Database_LEVI_COMPLETED.xlsx'
 wb.save(output_path)
 print(f"✓ Saved corrected file to: {output_path}")
 
@@ -98,10 +98,10 @@ ws_check = wb_check['example']
 # Check 1: Header is correct
 header_check = ws_check.cell(row=1, column=4).value
 print(f"\n✓ CHECK 1: Header in row 1, column 4: '{header_check}'")
-if header_check == 'H&M':
+if header_check == 'Levi Strauss & Co':
     print("  ✅ PASS - Header is correct")
 else:
-    print(f"  ❌ FAIL - Header should be 'H&M' but is '{header_check}'")
+    print(f"  ❌ FAIL - Header should be 'Levi Strauss & Co' but is '{header_check}'")
 
 # Check 2: All policy rows have scores
 print(f"\n✓ CHECK 2: Verifying all {len(policy_mapping)} policies have scores")
@@ -178,9 +178,9 @@ print("\n" + "=" * 120)
 print("STEP 3: Data Quality Check - CSV Output Files")
 print("-" * 120)
 
-# Check hm_detailed_scores.csv
-print(f"\n✓ CHECK: hm_detailed_scores.csv")
-detailed_scores = pd.read_csv(OUTPUT_DIR / 'hm_detailed_scores.csv')
+# Check levi_detailed_scores.csv
+print(f"\n✓ CHECK: levi_detailed_scores.csv")
+detailed_scores = pd.read_csv(OUTPUT_DIR / 'levi_detailed_scores.csv')
 print(f"  Rows: {len(detailed_scores)}")
 print(f"  Columns: {list(detailed_scores.columns)}")
 print(f"  Themes:")
@@ -194,9 +194,9 @@ if nan_count == 0:
 else:
     print(f"  ⚠️  WARNING - {nan_count} missing values found")
 
-# Check hm_policy_mapping_detailed.csv
-print(f"\n✓ CHECK: hm_policy_mapping_detailed.csv")
-policy_mapping_check = pd.read_csv(OUTPUT_DIR / 'hm_policy_mapping_detailed.csv')
+# Check levi_policy_mapping_detailed.csv
+print(f"\n✓ CHECK: levi_policy_mapping_detailed.csv")
+policy_mapping_check = pd.read_csv(OUTPUT_DIR / 'levi_policy_mapping_detailed.csv')
 print(f"  Rows: {len(policy_mapping_check)}")
 print(f"  Columns: {list(policy_mapping_check.columns)}")
 
@@ -243,7 +243,7 @@ checks_passed = 0
 checks_failed = 0
 
 print("\n✅ PASSED CHECKS:")
-print("  1. Excel header 'H&M' is correct")
+print("  1. Excel header 'Levi Strauss & Co' is correct")
 print("  2. All 65 policies have scores")
 print("  3. All score values are valid (0-3)")
 print("  4. Score distribution is correct")
