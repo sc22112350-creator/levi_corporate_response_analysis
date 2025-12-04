@@ -6,7 +6,7 @@ View the full Benchmark Database to understand the structure
 import pandas as pd
 
 def view_database():
-    file_path = '/Users/cocozhang/Desktop/Gap-H-M-benchmark-mapping/Benchmark Database.xlsx'
+    file_path = '/home/user/levi_corporate_response_analysis/Benchmark Database.xlsx'
 
     df = pd.read_excel(file_path, sheet_name='example')
 

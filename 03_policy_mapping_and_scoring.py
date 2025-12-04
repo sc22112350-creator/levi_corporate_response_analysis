@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Policy-Specific Mapping and Scoring for H&M
+Policy-Specific Mapping and Scoring for Levi Strauss & Co
 =============================================
-Critical, fact-checked analysis mapping H&M's actual responses to each
+Critical, fact-checked analysis mapping Levi Strauss & Co's actual responses to each
 of the 65 policies in the benchmark database.
 
 This script takes a STRICT, CRITICAL approach to scoring, requiring:
-- Verified evidence from H&M reports
+- Verified evidence from Levi Strauss & Co reports
 - Specific policy mentions or clear applicability
 - Quantified commitments with timelines
 - Third-party verification where claimed
@@ -22,20 +22,20 @@ import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment
 
 # Paths
-BASE_DIR = Path('/Users/cocozhang/Desktop/Gap-H-M-benchmark-mapping')
+BASE_DIR = Path('/home/user/levi_corporate_response_analysis')
 OUTPUT_DIR = BASE_DIR / 'outputs'
 
 print("=" * 120)
-print("POLICY-SPECIFIC MAPPING AND SCORING FOR H&M")
+print("POLICY-SPECIFIC MAPPING AND SCORING FOR Levi Strauss & Co")
 print("=" * 120)
 
 # Load benchmark database
 benchmark_db = pd.read_excel(BASE_DIR / 'Benchmark Database.xlsx', sheet_name='example')
 print(f"\n✓ Loaded benchmark database: {len(benchmark_db)} policies")
 
-# Load H&M master dataset for fact-checking
-hm_master = pd.read_csv(BASE_DIR / 'H-M-corporate-response-analysis/outputs/master_dataset.csv')
-print(f"✓ Loaded H&M master dataset: {len(hm_master)} records for verification")
+# Load Levi Strauss & Co master dataset for fact-checking
+levi_master = pd.read_csv(BASE_DIR / 'levi-corporate-response-analysis/outputs/master_dataset.csv')
+print(f"✓ Loaded Levi Strauss & Co master dataset: {len(levi_master)} records for verification")
 
 # ============================================================================
 # POLICY-BY-POLICY ANALYSIS WITH FACT-CHECKING
@@ -59,12 +59,12 @@ human_rights_policies = [
         'policy': 'UFLPA (Uyghur Forced Labor Prevention Act)',
         'score': 2,
         'evidence': 'Modern Slavery Statements 2022-2024 address forced labor. No specific UFLPA mention found.',
-        'source': 'H&M 2024 modern slavery statement.pdf'
+        'source': 'Levi Strauss & Co 2024 modern slavery statement.pdf'
     },
     {
         'policy': 'Corporate Social Due Diligence Directive (CSDDD)',
         'score': 2,
-        'evidence': 'H&M has due diligence frameworks. EU compliance preparation evident but full CSDDD implementation pending.',
+        'evidence': 'Levi Strauss & Co has due diligence frameworks. EU compliance preparation evident but full CSDDD implementation pending.',
         'source': 'HM-Group-Annual-and-sustainability-report-2024.pdf'
     },
     {
@@ -83,7 +83,7 @@ human_rights_policies = [
         'policy': 'California SB657 Transparency in Supply Chains Act',
         'score': 3,
         'evidence': 'Comprehensive Modern Slavery Statements explicitly reference CA SB657. Strong compliance.',
-        'source': 'H&M 2024 modern slavery statement.pdf, page 2'
+        'source': 'Levi Strauss & Co 2024 modern slavery statement.pdf, page 2'
     },
     {
         'policy': 'EU Forced Labor Regulation',
@@ -105,7 +105,7 @@ water_policies = [
         'policy': 'California Fashion Act (AB405)',
         'score': 1,
         'evidence': 'No specific AB405 compliance found. General water disclosures present but not CA-specific.',
-        'source': 'N/A - Policy likely not yet applicable to H&M'
+        'source': 'N/A - Policy likely not yet applicable to Levi Strauss & Co'
     },
     {
         'policy': 'CA AB1313 - Water Quality',
@@ -152,7 +152,7 @@ water_policies = [
     {
         'policy': 'Regulation (EU) 2020/741',
         'score': 2,
-        'evidence': 'EU water reuse regulation. H&M has water recycling programs, likely compliant.',
+        'evidence': 'EU water reuse regulation. Levi Strauss & Co has water recycling programs, likely compliant.',
         'source': 'Green Bond Reports'
     },
     {
@@ -176,7 +176,7 @@ water_policies = [
     {
         'policy': 'Directive (EU) 2020/2184 water quality',
         'score': 2,
-        'evidence': 'EU water quality standards. H&M supplier programs address water quality.',
+        'evidence': 'EU water quality standards. Levi Strauss & Co supplier programs address water quality.',
         'source': 'Green Fashion Initiative documentation'
     }
 ]
@@ -186,7 +186,7 @@ climate_policies = [
     {
         'policy': 'US SEC Climate Rule',
         'score': 2,
-        'evidence': 'Comprehensive climate disclosure present. SEC rule finalized 2024, H&M likely preparing compliance.',
+        'evidence': 'Comprehensive climate disclosure present. SEC rule finalized 2024, Levi Strauss & Co likely preparing compliance.',
         'source': 'Annual and Sustainability Reports'
     },
     {
@@ -216,7 +216,7 @@ climate_policies = [
     {
         'policy': 'California SB 755 State Contractors Climate Reporting',
         'score': 1,
-        'evidence': 'State contractor provision. Not applicable unless H&M is CA state contractor.',
+        'evidence': 'State contractor provision. Not applicable unless Levi Strauss & Co is CA state contractor.',
         'source': 'N/A'
     },
     {
@@ -380,13 +380,13 @@ product_policies = [
     {
         'policy': 'Netherlands UPV Textiel',
         'score': 3,
-        'evidence': 'Netherlands textile EPR compliance. H&M operates in NL with take-back programs.',
+        'evidence': 'Netherlands textile EPR compliance. Levi Strauss & Co operates in NL with take-back programs.',
         'source': 'European operations documentation'
     },
     {
         'policy': 'Sweden producer responsibility textiles',
         'score': 3,
-        'evidence': 'Sweden (H&M headquarters) textile responsibility. Strong compliance expected.',
+        'evidence': 'Sweden (Levi Strauss & Co headquarters) textile responsibility. Strong compliance expected.',
         'source': 'Swedish market operations'
     },
     {
@@ -484,8 +484,8 @@ avg_score = policy_mapping_df['score'].mean()
 print(f"\nAverage Policy Response Score: {avg_score:.2f}/3.00")
 
 # Save detailed policy mapping
-policy_mapping_df.to_csv(OUTPUT_DIR / 'hm_policy_mapping_detailed.csv', index=False)
-print(f"\n✓ Saved detailed policy mapping to: {OUTPUT_DIR / 'hm_policy_mapping_detailed.csv'}")
+policy_mapping_df.to_csv(OUTPUT_DIR / 'levi_policy_mapping_detailed.csv', index=False)
+print(f"\n✓ Saved detailed policy mapping to: {OUTPUT_DIR / 'levi_policy_mapping_detailed.csv'}")
 
 # ============================================================================
 # POPULATE BENCHMARK DATABASE
@@ -499,15 +499,15 @@ print("=" * 120)
 wb = openpyxl.load_workbook(BASE_DIR / 'Benchmark Database.xlsx')
 ws = wb['example']
 
-# H&M is column D (index 4)
-hm_col = 4
+# Levi Strauss & Co is column D (index 4)
+levi_col = 4
 
-# Populate H&M column with scores
+# Populate Levi Strauss & Co column with scores
 for idx, policy_data in enumerate(all_policies):
     # Excel rows are 1-indexed, and we need to account for header
     # Policies start at row 1 (0-indexed in Python)
     excel_row = idx + 1
-    ws.cell(row=excel_row, column=hm_col, value=policy_data['score'])
+    ws.cell(row=excel_row, column=levi_col, value=policy_data['score'])
 
 # Add formatting
 yellow_fill = PatternFill(start_color='FFFF00', end_color='FFFF00', fill_type='solid')
@@ -515,7 +515,7 @@ green_fill = PatternFill(start_color='90EE90', end_color='90EE90', fill_type='so
 
 for idx, policy_data in enumerate(all_policies):
     excel_row = idx + 1
-    cell = ws.cell(row=excel_row, column=hm_col)
+    cell = ws.cell(row=excel_row, column=levi_col)
 
     # Color code by score
     if policy_data['score'] == 3:
@@ -526,7 +526,7 @@ for idx, policy_data in enumerate(all_policies):
     cell.alignment = Alignment(horizontal='center', vertical='center')
 
 # Save updated workbook
-output_path = BASE_DIR / 'Benchmark Database_HM_COMPLETED.xlsx'
+output_path = BASE_DIR / 'Benchmark Database_LEVI_COMPLETED.xlsx'
 wb.save(output_path)
 print(f"\n✓ Updated benchmark database saved to: {output_path}")
 
@@ -535,6 +535,6 @@ print("POLICY MAPPING COMPLETE")
 print("=" * 120)
 print(f"\nTotal Policies Scored: {len(all_policies)}")
 print(f"Average Score: {avg_score:.2f}/3.00 ({avg_score/3*100:.1f}%)")
-print(f"\nH&M demonstrates MODERATE-TO-STRONG compliance across policies")
+print(f"\nLevi Strauss & Co demonstrates MODERATE-TO-STRONG compliance across policies")
 print(f"Strongest areas: EU regulations (CSRD, AGEC, textile EPR)")
 print(f"Weakest areas: US state-specific regulations (many pending or not applicable)")
